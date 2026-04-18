@@ -1,0 +1,200 @@
+Sure, let's lay out the code for all the relevant files to ensure everything is correctly set up and working together. We'll start from `index.html` and cover `index.js`, `App.jsx`, and all the page components.
+
+### `public/index.html`
+
+Ensure `index.html` contains a `div` with the id `root`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React App</title>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
+```
+
+### `src/index.js`
+
+Ensure `index.js` imports and renders the `App` component correctly:
+
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App'; // Ensure the path is correct
+
+ReactDOM.render(
+    <React.StrictMode>
+        <App />
+    </React.StrictMode>,
+    document.getElementById('root') // Ensure this matches the `div` id in `index.html`
+);
+```
+
+### `src/App.jsx`
+
+Set up `App.jsx` to handle state and render different components:
+
+```javascript
+import React, { useState } from 'react';
+import Home from './pages/index';
+import Datasets from './pages/datasets';
+import Proposals from './pages/proposals';
+import DatasetDetails from './pages/datasetDetails';
+import ProposalDetails from './pages/proposalDetails';
+
+const App = () => {
+    const [currentPage, setCurrentPage] = useState('home');
+    const [selectedId, setSelectedId] = useState(null);
+
+    const renderPage = () => {
+        switch (currentPage) {
+            case 'home':
+                return <Home setCurrentPage={setCurrentPage} />;
+            case 'datasets':
+                return <Datasets setCurrentPage={setCurrentPage} setSelectedId={setSelectedId} />;
+            case 'datasetDetails':
+                return <DatasetDetails id={selectedId} setCurrentPage={setCurrentPage} />;
+            case 'proposals':
+                return <Proposals setCurrentPage={setCurrentPage} setSelectedId={setSelectedId} />;
+            case 'proposalDetails':
+                return <ProposalDetails id={selectedId} setCurrentPage={setCurrentPage} />;
+            default:
+                return <Home setCurrentPage={setCurrentPage} />;
+        }
+    };
+
+    return (
+        <div>
+            <h1>Welcome to Your React App</h1>
+            {renderPage()}
+        </div>
+    );
+};
+
+export default App;
+```
+
+### `src/pages/index.jsx`
+
+Define the `Home` component with navigation buttons:
+
+```javascript
+import React from 'react';
+
+const Home = ({ setCurrentPage }) => {
+    return (
+        <div>
+            <h2>Home Page</h2>
+            <button onClick={() => setCurrentPage('datasets')}>Go to Datasets</button>
+            <button onClick={() => setCurrentPage('proposals')}>Go to Proposals</button>
+        </div>
+    );
+};
+
+export default Home;
+```
+
+### `src/pages/datasets.jsx`
+
+Define the `Datasets` component with navigation and dataset selection:
+
+```javascript
+import React from 'react';
+
+const Datasets = ({ setCurrentPage, setSelectedId }) => {
+    const handleDatasetClick = (id) => {
+        setSelectedId(id);
+        setCurrentPage('datasetDetails');
+    };
+
+    return (
+        <div>
+            <h2>Datasets Page</h2>
+            <ul>
+                <li onClick={() => handleDatasetClick(1)}>Dataset 1</li>
+                <li onClick={() => handleDatasetClick(2)}>Dataset 2</li>
+            </ul>
+            <button onClick={() => setCurrentPage('home')}>Back to Home</button>
+        </div>
+    );
+};
+
+export default Datasets;
+```
+
+### `src/pages/datasetDetails.jsx`
+
+Define the `DatasetDetails` component to display dataset details:
+
+```javascript
+import React from 'react';
+
+const DatasetDetails = ({ id, setCurrentPage }) => {
+    return (
+        <div>
+            <h2>Dataset Details Page</h2>
+            <p>Details for dataset {id}</p>
+            <button onClick={() => setCurrentPage('datasets')}>Back to Datasets</button>
+        </div>
+    );
+};
+
+export default DatasetDetails;
+```
+
+### `src/pages/proposals.jsx`
+
+Define the `Proposals` component with navigation and proposal selection:
+
+```javascript
+import React from 'react';
+
+const Proposals = ({ setCurrentPage, setSelectedId }) => {
+    const handleProposalClick = (id) => {
+        setSelectedId(id);
+        setCurrentPage('proposalDetails');
+    };
+
+    return (
+        <div>
+            <h2>Proposals Page</h2>
+            <ul>
+                <li onClick={() => handleProposalClick(1)}>Proposal 1</li>
+                <li onClick={() => handleProposalClick(2)}>Proposal 2</li>
+            </ul>
+            <button onClick={() => setCurrentPage('home')}>Back to Home</button>
+        </div>
+    );
+};
+
+export default Proposals;
+```
+
+### `src/pages/proposalDetails.jsx`
+
+Define the `ProposalDetails` component to display proposal details:
+
+```javascript
+import React from 'react';
+
+const ProposalDetails = ({ id, setCurrentPage }) => {
+    return (
+        <div>
+            <h2>Proposal Details Page</h2>
+            <p>Details for proposal {id}</p>
+            <button onClick={() => setCurrentPage('proposals')}>Back to Proposals</button>
+        </div>
+    );
+};
+
+export default ProposalDetails;
+```
+
+### Summary
+
+This setup should ensure that all components are correctly defined, imported, and rendered. If you encounter any specific issues or error messages while implementing this, please let me know, and I'll help you troubleshoot further!

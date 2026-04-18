@@ -1,0 +1,155 @@
+REACT JS PRACTICES MODULES
+
+import React from 'react' COMPONENTS PRODUXT.JSX
+
+const Product = ({item,model,price,fingerPrint}) => {
+  return (
+    <div>
+    <h3>Title={item}</h3>
+    <h3>Model={model}</h3>
+    <h3>Price={price}</h3>
+    <h3>FingerPrint-Configuration={fingerPrint}</h3>
+    </div>
+  )
+}
+
+export default Product
+
+APP.JSX 
+import React from 'react'
+import Product from './assets/components/product'
+
+const App = () => {
+  return (
+    <>
+    <div>
+    <Product item="Laptop" model="Dell-G3" price="100000" fingerPrint="YES"/>
+    <Product item="Phone" model="Iphone 14 Pro Max" price="1,42,000" fingerPrint="NO"/>
+    
+      
+    </div>
+    </>
+  )
+}
+
+export default App
+
+
+Turnery Operators and && operations in React js here we go;
+import React from 'react'
+
+const Product = ({name,age,panCard}) => {
+  return (
+  <div>
+  <h1>name={name}</h1>
+  <h2>AGE={age}</h2>
+  <h3>
+    {age>=18 ? <h1>you can drive the vehicle</h1>:<h1>You cannot drive the vehicle </h1>}
+    <h1>{panCard==true ? <h1>You can open Account in our bank</h1> : " "}</h1>
+    <h2>{panCard && <p>You can open Account in our international bank</p>}</h2>
+  </h3>
+
+  </div>)
+   
+}
+
+export default Product
+
+Button hovers
+import React from 'react'
+
+const Events = () => {
+    const handleClick = () => {
+        alert("you click this button");
+    };
+  return (
+    <div>
+    <h1>We learning Events</h1>
+    <button onMouseOver={handleClick}>Click This Button</button>
+      
+    </div>
+  );
+};
+
+export default Events
+
+How to pass parmeter using call Back Funciton onClick={()=>addition(parameter_here)}
+for normal without any parameter we dirctly use OnClick = {addition}
+
+
+How to use usestate in react hence var are immutable in react js we use useState hooks
+
+import React, { useState } from 'react';
+
+const Counter = () => {
+    const [counter,setcounter] = useState("VAIRAT");//PUSHED INTO COUNTER AND SISPLAYED IN FRONTEND SETCOUNTER IS FUNCTION DEFINED BY USER 
+
+    const [obj,setObj] = useState({
+        name:"niksahy",
+        salary:"150000",age:"23"
+    }
+    )
+    
+    const increaseBy1 = () => {
+       // counter++;
+       setcounter(counter + 10,"The increased Counter")
+      
+        console.log("counter =",counter)
+        
+
+    }
+    const decreaseBy1 = () => {
+      //  counter--
+      setcounter(counter - 10,"The counter is decreased by 10")
+        console.log("counter =",counter)
+    }
+  return (
+    <div>
+    <h1>
+        {counter}
+    </h1>
+    <button onClick={increaseBy1}>Increase</button>
+    <button onClick={decreaseBy1}>Decrease</button>
+    <h1/>
+    <button onClick={obj}>
+        Name={obj.name}
+        Salary={obj.salary}
+        Age={obj.age}
+        </button>
+      
+    </div>
+  )
+}
+
+export default Counterssss
+
+
+App.jsx
+import React from "react";
+import Movies from "./assets/MovieZone/Moviess"
+//import Events from "./assets/components/Events";
+//import Show from "./assets/components/Show";
+//import Filter from "./assets/components/Filter";
+
+const App = () => {
+  return (
+    <>
+    <div>
+    {/* <Product name = "Ramprasad krishnamoorhty" age="214" panCard={true}/> */}
+    </div>
+    <div>
+      {/* <Laptop brandName="Dell" model="G3" price={100000} />
+      <Laptop brandName ="Apple" model="Mac-Book-Pro" price={240000}/>
+      <Laptop brandName="Asus" model="Nitro-Series 3" price={12313114}/> */}
+    </div>
+    <div>
+    <Events/>
+    <Show/>
+    </div>
+    {/* <div><Counter/> Immuatble in frontend interface so we use hooks (useState)</div> */}
+    {/* <Filter/> */}
+    <Moviess/>
+  );
+};
+
+export default App;
